@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TYPORA - Test your typing speed, improve accuracy and master your typing skills.">
+    <meta name="keywords" content="TYPORA, typing test, typing speed, WPM, typing practice">
+    <meta name="author" content="TYPORA">
+
+    <title>TYPORA | Find Your Flow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            TYPORA<span>_</span>
+            <p>Find Your Flow. Master Your Speed.</p>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#test">Test</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+                ◐
+            </button>
+
+            <button class="login-btn" id="loginBtn">
+                Sign In
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <span class="tagline">
+                ⌨ YOUR PERSONAL TYPING SPACE
+            </span>
+
+            <h1>
+                Find your flow.<br>
+                <span>Master your speed.</span>
+            </h1>
+
+            <p>
+                Challenge yourself, improve your typing speed
+                and discover your true potential with TYPORA.
+            </p>
+
+        </section>
+
+        <section class="typing-section" id="test">
+
+            <div class="test-settings">
+
+                <div class="setting-group">
+
+                    <span class="setting-label">TIME</span>
+
+                    <button class="active" data-time="15">15s</button>
+                    <button data-time="30">30s</button>
+                    <button data-time="60">60s</button>
+                    <button data-time="120">120s</button>
+
+                </div>
+
+                <div class="setting-group">
+
+                    <span class="setting-label">DIFFICULTY</span>
+
+                    <button class="active" data-level="easy">Easy</button>
+                    <button data-level="medium">Medium</button>
+                    <button data-level="hard">Hard</button>
+
+                </div>
+
+            </div>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <span>WPM</span>
+                    <h2 id="wpm">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>ACCURACY</span>
+                    <h2 id="accuracy">100%</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>TIME LEFT</span>
+                    <h2 id="timer">15</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>ERRORS</span>
+                    <h2 id="errors">0</h2>
+                </div>
+
+            </div>
+
+            <div class="typing-box">
+
+                <div class="typing-info">
+                    <span>START TYPING BELOW</span>
+                    <span id="status">Ready to begin</span>
+                </div>
+
+                <div id="quote" class="quote">
+                    The quick brown fox jumps over the lazy dog.
+                    Success comes from consistent practice and
+                    determination. Keep improving every day.
+                </div>
+
+                <textarea
+                    id="typingInput"
+                    placeholder="Click here and start typing..."
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    aria-label="Type the displayed text here"
+                ></textarea>
+
+            </div>
+
+            <div class="test-actions">
+
+                <button id="restartBtn" class="restart-btn">
+                    ↻ Restart Test
+                </button>
+
+                <p>
+                    Press <kbd>Tab</kbd> + <kbd>Enter</kbd>
+                    to restart
+                </p>
+
+            </div>
+
+            <section class="result-section" id="results" hidden>
+
+                <div class="result-heading">
+
+                    <span>TEST COMPLETED</span>
+
+                    <h2>Your Results</h2>
+
+                    <p>
+                        Every test makes you better.
+                        Keep pushing your limits!
+                    </p>
+
+                </div>
+
+                <div class="result-dashboard">
+
+                    <div class="result-main-stats">
+
+                        <div class="result-big-stat">
+                            <span>WPM</span>
+                            <h3 id="finalWpm">0</h3>
+                        </div>
+
+                        <div class="result-big-stat">
+                            <span>ACC</span>
+                            <h3 id="finalAccuracy">0%</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="result-chart-container">
+
+                        <canvas id="performanceChart"></canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="result-details">
+
+                    <div class="result-detail">
+
+                        <span class="result-detail-label">TEST TYPE</span>
+
+                        <div class="result-detail-value" id="resultTestType">
+                            TIME 15
+                        </div>
+
+                        <div class="result-detail-sub" id="resultDifficulty">
+                            EASY
+                        </div>
+
+                    </div>
+
+                    <div class="result-detail">
+
+                        <span class="result-detail-label">RAW</span>
+
+                        <h3 id="rawWpm">0</h3>
+
+                    </div>
+
+                    <div class="result-detail">
+
+                        <span class="result-detail-label">CHARACTERS</span>
+
+                        <h3 id="characterStats">0/0/0/0</h3>
+
+                    </div>
+
+                    <div class="result-detail">
+
+                        <span class="result-detail-label">CONSISTENCY</span>
+
+                        <h3 id="consistency">0%</h3>
+
+                    </div>
+
+                    <div class="result-detail">
+
+                        <span class="result-detail-label">TIME</span>
+
+                        <h3 id="resultTime">15s</h3>
+
+                        <div class="result-detail-sub" id="sessionTime">
+                            SESSION
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="result-actions">
+
+                    <button id="tryAgainBtn">
+                        ↻ Try Again
+                    </button>
+
+                    <button id="shareResultBtn">
+                        ↗ Share Result
+                    </button>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span>WHY TYPORA?</span>
+
+                <h2>More than just a typing test.</h2>
+
+                <p>
+                    Everything you need to become a faster,
+                    smarter and more accurate typist.
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <h3>Speed Tracking</h3>
+
+                    <p>
+                        Track your words per minute
+                        and continuously improve
+                        your typing speed.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">🎯</div>
+
+                    <h3>Accuracy Analysis</h3>
+
+                    <p>
+                        Identify typing mistakes
+                        and build better typing
+                        habits with every test.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">📊</div>
+
+                    <h3>Performance Analytics</h3>
+
+                    <p>
+                        Monitor your performance
+                        and understand your
+                        typing progress.
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">⌨️</div>
+
+                    <h3>Practice Mode</h3>
+
+                    <p>
+                        Practice different difficulty
+                        levels and challenge yourself
+                        to achieve new records.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <span>ABOUT US</span>
+
+                <h2>
+                    Find your <span>rhythm.</span>
+                </h2>
+
+                <p>
+                    TYPORA is a modern typing speed test
+                    platform designed to help people improve
+                    their typing speed, accuracy and confidence.
+
+                    Whether you are a beginner, student or
+                    developer, TYPORA helps you become a
+                    better typist, one keystroke at a time.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="cta-section">
+
+            <h2>
+                Ready to improve your typing?
+            </h2>
+
+            <p>
+                Your next personal best is just one test away.
+            </p>
+
+            <a href="#test" class="cta-button">
+                Start Typing Now →
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <h2>TYPORA<span>_</span></h2>
+
+            <p>
+                Find Your Flow. Master Your Speed.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#test">Test</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+
+        </div>
+
+        <div class="copyright">
+
+            <p>
+                © 2026 TYPORA. All rights reserved.
+            </p>
+
+            <p>
+                Made with passion for better typing.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
